@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rareza en el tema</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="model/category_hierarchy.js" defer></script>
+    <script src="model/zipf.js" defer></script>
+    <script src="model/model_frequency.js" defer></script>
+    <script src="model/model.js" defer></script>
+    <script src="view.js" defer></script>
+    <script src="controller.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>¿Cuánto de rara es una palabra en su tema?</h1>
+      <p id="info">Iniciando...</p>
+    </header>
+
+    <form id="form">
+      <input id="input" type="text" placeholder="Escribe una palabra del tema (ej: cobre)" autofocus>
+      <select id="categoria" aria-label="Categoría"></select>
+      <button type="submit">Medir</button>
+    </form>
+
+    <section id="resultado" hidden>
+      <h2 id="palabra"></h2>
+      <p id="frecuencia-contexto"></p>
+    </section>
+
+    <p id="error" hidden></p>
+  </main>
+
+</body>
+</html>
