@@ -1,18 +1,12 @@
 (function (model, view) {
-  function updateInfo(category) {
-    try {
-      view.renderInfo(model.getInfo(category));
-    } catch (error) {
-      view.showError(error.message);
-    }
-  }
+  let colors = [];
 
-  async function measure(input, category) {
-    if (!input) return;
-
+  async function evaluate(answer) {
+    view.clearMessages();
     view.setBusy(true);
+
     try {
-      const result = await model.measure(input, category);
+      const result = model.evaluateAnswer(answer, colors);
       view.renderResult(result);
     } catch (error) {
       view.showError(error.message);
@@ -21,11 +15,19 @@
     }
   }
 
-  function start() {
-    const categories = model.listCategories();
-    view.renderCategories(categories, model.defaultCategory);
-    view.bind(updateInfo, measure);
-    updateInfo(model.defaultCategory);
+  async function start() {
+    view.bind(evaluate);
+    view.setBusy(true);
+
+    try {
+      const database = await model.loadColors();
+      colors = database.colors;
+      view.renderInfo(database.topic, colors.length);
+    } catch (error) {
+      view.showError(error.message);
+    } finally {
+      view.setBusy(false);
+    }
   }
 
   start();

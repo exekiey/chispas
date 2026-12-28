@@ -1,13 +1,11 @@
 # Chispas
 
-Aplicación local organizada en Model, View y Controller. Abre `web/index.html` en el navegador; no necesita servidor ni API propia. Las mediciones consultan directamente Wikipedia y requieren conexión a Internet.
+El cálculo web anterior se retiró de `web/model/`. La generación genérica de bases de datos se realiza desde `database_generator/`.
 
-- `web/model/category_hierarchy.js`: macrocategorías y sus microcategorías ConceptNet manuales.
-- `web/model/zipf.js`: frecuencias Zipf usadas para estimar la frecuencia absoluta de palabras y subcategorías.
-- `web/model/model.js`: carga de jerarquías, frecuencias y normalización de palabras.
-- `web/model/model_frequency.js`: búsquedas en ConceptNet y Wikipedia, clasificación recursiva y puntuación.
-- `web/model/model_frequency.js`: consultas a Wikipedia, análisis contextual, muestreo y puntuación.
-- `web/view.js`: renderizado y eventos del DOM.
-- `web/controller.js`: coordinación entre modelo y vista.
+## Generación de bases genéricas
 
-Cada medición combina la frecuencia lineal de `wordfreq` con la proporción de usos contextualizados en hasta 100 resultados de Wikipedia. `tema.py` consulta Wikidata para validar pertenencia a una categoría y obtener ejemplos para la muestra. El denominador se estima con una muestra aleatoria de hasta 100 palabras de la categoría; sus proporciones contextuales se guardan en `localStorage` del navegador. La respuesta muestra su aporte porcentual a esa suma aproximada, sin consultar ni mostrar el total absoluto de Wikipedia.
+El pipeline genérico vive en `database_generator/` y escribe en `database_generator/themes.sqlite3` sin alterar la tabla antigua `themes` ni los datos existentes. `topics` representa los temas; `instances` contiene sus instancias y puntuación; `categories` y `category_relations` organizan categorías y jerarquías; `instance_categories` permite asignar una instancia a varias categorías.
+
+Instala el requisito Python con `python3 -m pip install -r database_generator/requirements.txt`. Después ejecuta `node database_generator/generate_general_database.js "<tema>"`. `--max-instances <n>` limita cuántas candidatas de Wikidata se puntúan y guardan, no cuántas se consultan ni cuántas se revisan para seleccionar anclas. El verificador de definiciones no excluye instancias: solo permite usar como anclas de cuota aquellas palabras cuya definición principal contiene alguna palabra clave del tema. Si no se indican `--related-words`, el proceso obtiene palabras relacionadas con WordNet. `--instances "instancia1,instancia2"` es opcional; también se comprueban como posibles anclas. Se guarda un único valor `score` por palabra: su frecuencia temática (`quota × frecuencia absoluta`) dividida entre la suma de las frecuencias temáticas de las instancias guardadas. Los términos de una sola palabra usan `wordfreq`; los términos con varias palabras consultan Google Books Ngrams. El proceso requiere Node.js 18+.
+
+La interfaz web evalúa una respuesta de color buscando su coincidencia exacta en `database_generator/themes.sqlite3`. Muestra el percentil de ingenio: cuanto menor sea la frecuencia temática guardada, mayor será el percentil. Iníciala con `python3 web/server.py` y abre `http://127.0.0.1:8000`.

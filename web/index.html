@@ -3,35 +3,43 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rareza en el tema</title>
+    <meta name="description" content="Evalúa respuestas usando la base temática de colores de Chispas.">
+    <title>Evaluar respuesta | Chispas</title>
     <link rel="stylesheet" href="style.css">
-    <script src="model/category_hierarchy.js" defer></script>
-    <script src="model/zipf.js" defer></script>
-    <script src="model/model_frequency.js" defer></script>
-    <script src="model/model.js" defer></script>
+    <script src="model.js" defer></script>
     <script src="view.js" defer></script>
     <script src="controller.js" defer></script>
-</head>
-<body>
-  <main>
-    <header>
-      <h1>¿Cuánto de rara es una palabra en su tema?</h1>
-      <p id="info">Iniciando...</p>
-    </header>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <p class="eyebrow">Tema: colores</p>
+        <h1>Evalúa lo ingeniosa que fue tu respuesta</h1>
+        <p id="info" class="intro">Conectando con la base de datos…</p>
+      </header>
 
-    <form id="form">
-      <input id="input" type="text" placeholder="Escribe una palabra del tema (ej: cobre)" autofocus>
-      <select id="categoria" aria-label="Categoría"></select>
-      <button type="submit">Medir</button>
-    </form>
+      <form id="form" class="answer-form">
+        <label for="input">Tu respuesta</label>
+        <div class="answer-controls">
+          <input
+            id="input"
+            type="text"
+            placeholder="Escribe un color, por ejemplo: carmesí"
+            autocomplete="off"
+            required
+          >
+          <button type="submit" disabled>Evaluar</button>
+        </div>
+      </form>
 
-    <section id="resultado" hidden>
-      <h2 id="palabra"></h2>
-      <p id="frecuencia-contexto"></p>
-    </section>
+      <section id="resultado" class="result-card" aria-live="polite" hidden>
+        <p class="result-label">Percentil de ingenio</p>
+        <h2 id="palabra"></h2>
+        <p id="frecuencia-contexto" class="score"></p>
+        <p id="detalle" class="result-detail"></p>
+      </section>
 
-    <p id="error" hidden></p>
-  </main>
-
-</body>
+      <p id="error" class="error" role="alert" hidden></p>
+    </main>
+  </body>
 </html>
